@@ -64,6 +64,9 @@ describe('DashboardNotices (MAIR-915)', () => {
   // MAIR-1255 (design-match, artifact banner): the warning names the data that cannot be shown.
   it('MAIR-1255 names the unavailable sources in the banner', () => {
     expect(unavailableSourcesText(['calendar'])).toBe('Les événements à venir ne peuvent pas être affichés pour le moment.');
+    // « tâches » alone takes the feminine agreement.
+    expect(unavailableSourcesText(['tasks'])).toBe('Les tâches en attente ne peuvent pas être affichées pour le moment.');
+    expect(unavailableSourcesText(['tasks', 'calendar'])).toBe('Les tâches en attente et les événements à venir ne peuvent pas être affichés pour le moment.');
     expect(unavailableSourcesText(['projects', 'tasks', 'calendar'])).toBe('Les projets récents, les tâches en attente et les événements à venir ne peuvent pas être affichés pour le moment.');
     expect(unavailableSourcesText([])).toBeUndefined();
   });

@@ -44,7 +44,9 @@ export const unavailableSourcesText = (sources: readonly UnavailableSource[] = [
   const labels = sources.map((source) => unavailableLabels[source]);
   if (labels.length === 0) return undefined;
   const list = labels.length === 1 ? labels[0] : `${labels.slice(0, -1).join(", ")} et ${labels[labels.length - 1]}`;
-  return `${list.charAt(0).toUpperCase()}${list.slice(1)} ne peuvent pas être affichés pour le moment.`;
+  // « tâches » alone is feminine; any list with projects or events agrees in the masculine.
+  const agreement = sources.every((source) => source === "tasks") ? "affichées" : "affichés";
+  return `${list.charAt(0).toUpperCase()}${list.slice(1)} ne peuvent pas être ${agreement} pour le moment.`;
 };
 
 export const DashboardNotices = ({ error, logoutError, loading, hasUnavailableSource, unavailableSources, unusableEventCount, hasData, onReload }: DashboardNoticesProps) => {
