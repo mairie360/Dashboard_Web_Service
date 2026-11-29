@@ -104,6 +104,15 @@ describe('Dashboard styles on the actual page and published components', () => {
     expect(getDashboardBootstrap).toHaveBeenCalledTimes(1);
   });
 
+  it('MAIR-1255 (29/11 pass) centres the content of the « Projets récents » rows vertically, like the artifact', async () => {
+    await openDashboard();
+    const row = document.querySelector('.dashboard-rows > .dashboard-row');
+    expect(row).not.toBeNull();
+    const computed = getComputedStyle(row);
+    expect([computed.display, computed.flexDirection, computed.justifyContent]).toEqual(['flex', 'column', 'center']);
+    expect(getComputedStyle(row.querySelector('.dashboard-row-line')).alignItems).toBe('center');
+  });
+
   it('MAIR-1223 applies the mockup inset and opaque main surface to the page actually mounted in the shell', async () => {
     const heading = await openDashboard();
     const main = heading.closest('main');
