@@ -81,5 +81,17 @@ export function useDashboardData(initialData?: DashboardBootstrap | null): Dashb
     return subscribePageReturn(refresh);
   }, [loadDashboard]);
   const reload = useCallback(() => { setLoading(true); return loadDashboard(); }, [loadDashboard]);
-  return { data, view: data ? toDashboardModuleData(data) : null, error, loading, reload };
+  // MAIR-1255: « Demain », « Dans 3 jours » depend on the clock of the browser, which may not be the server's
+  // day: the server render and the hydration show the absolute dates, the relative ones come after mounting.
+  // The clock moves on with every read (a reload after midnight says « Aujourd’hui », not « Demain ») and at the
+  // next local midnight while the page stays open.
+  const [now, setNow] = useState<Date | null>(null);
+  useEffect(() => setNow(new Date()), [data]);
+  useEffect(() => {
+    if (!now) return undefined;
+    const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    const timer = setTimeout(() => setNow(new Date()), Math.max(1000, midnight.getTime() - now.getTime()));
+    return () => clearTimeout(timer);
+  }, [now]);
+  return { data, view: data ? toDashboardModuleData(data, now) : null, error, loading, reload };
 }
